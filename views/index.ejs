@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Post</title>
+    <!-- Tailwind CSS from CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-900">
+
+    <!-- Container -->
+    <div class="max-w-4xl mx-auto p-6">
+
+        <!-- Title -->
+        <h1 class="text-4xl font-semibold text-center mb-6">Create a Post</h1>
+
+        <!-- Form Section -->
+        <div class="bg-white p-6 rounded-lg shadow-md">
+            <form action="/create" method="POST" enctype="multipart/form-data" class="space-y-4">
+                
+                <!-- User Name Input -->
+                <div>
+                    <label for="user" class="block text-lg font-medium">User Name:</label>
+                    <input type="text" id="user" name="user" required class="w-full p-3 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500">
+                </div>
+
+                <!-- Caption Textarea -->
+                <div>
+                    <label for="caption" class="block text-lg font-medium">Caption:</label>
+                    <textarea id="caption" name="caption" required class="w-full p-3 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500" rows="4"></textarea>
+                </div>
+
+                <!-- Image Upload -->
+                <div>
+                    <label for="image" class="block text-lg font-medium">Image:</label>
+                    <input type="file" id="image" name="image" accept="image/*" required class="w-full p-3 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500">
+                </div>
+
+                <!-- Submit Button -->
+                <div>
+                    <button type="submit" class="w-full py-3 bg-blue-600 text-white rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        Create Post
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <hr class="my-6 border-t-2 border-gray-300">
+
+        <!-- Recent Posts Section -->
+        <h2 class="text-3xl font-semibold text-center mb-6">Recent Posts</h2>
+
+        <!-- Posts Display (Placeholder for dynamic posts) -->
+        <div id="posts" class="space-y-6">
+            <!-- Example Post (Replace this with dynamic posts from your server) -->
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <div class="flex items-center space-x-4 mb-4">
+                    <img src="https://via.placeholder.com/40" alt="User Avatar" class="w-10 h-10 rounded-full">
+                    <div>
+                        <h3 class="font-semibold">User Name</h3>
+                        <p class="text-sm text-gray-500">Posted 2 hours ago</p>
+                    </div>
+                </div>
+                <img src="https://via.placeholder.com/500x300" alt="Post Image" class="w-full h-80 object-cover rounded-md mb-4">
+                <p class="text-lg mb-4">This is a sample caption for the post. It can be anything creative or informative.</p>
+
+                <!-- Like Button and Comments Section -->
+                <div class="flex items-center justify-between">
+                    <button class="px-4 py-2 bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300 focus:outline-none">
+                        15 Likes
+                    </button>
+                    <div class="flex items-center space-x-4">
+                        <button class="px-4 py-2 text-blue-500 rounded-md hover:bg-blue-100 focus:outline-none">
+                            Comment
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Posts will go here -->
+        </div>
+    </div>
+
+</body>
+</html>

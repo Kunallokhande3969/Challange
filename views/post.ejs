@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post Feed</title>
+    <!-- Tailwind CSS from CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-900">
+    <!-- Container -->
+    <div class="max-w-4xl mx-auto p-6">
+        <!-- Posts Section -->
+        <% posts.forEach(function(post) { %>
+            <div class="bg-white p-6 rounded-lg shadow-md mb-6">
+                <!-- Post Image -->
+                <img src="<%= post.imageURL %>" alt="Post image" class="w-full h-80 object-cover rounded-md mb-4">            <!-- Post Caption -->
+                <p class="font-semibold text-lg mb-2"><%= post.user %>:</p>
+                <p class="text-gray-700 mb-4"><%= post.caption %></p>
+
+                <!-- Like Button -->
+                <div class="flex items-center justify-between mb-4">
+                    <p class="text-gray-500"><%= post.likes %> Likes</p>
+                    <form action="/like/<%= post._id %>" method="POST" class="inline">
+                        <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600">Like</button>
+                    </form>
+                </div>
+                <!-- Comments Section -->
+                <h4 class="text-xl font-semibold mb-2">Comments:</h4>
+                <ul class="space-y-2">
+                    <% post.comments.forEach(function(comment) { %> 
+                        <li class="flex space-x-2">
+                            <strong><%= comment.user %>:</strong>
+                            <span><%= comment.comment %></span>
+                        </li>
+                    <% }); %>
+                </ul>
+                <!-- Add a Comment Form -->
+                <form action="/comment/<%= post._id %>" method="POST" class="mt-4 flex space-x-2">
+                    <input type="text" name="comment" placeholder="Your comment" required class="w-2/3 p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500">
+                    <button type="submit" class="px-4 py-2 bg-green-500 text-white rounded-md hover:bg-green-600">Comment</button>
+                </form>
+            </div>
+        <% }); %>
+    </div>
+</body>
+</html>
